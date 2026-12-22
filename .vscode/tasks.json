@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "⚙️ Iniciar Backend (Porta 3001)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "group": "fullstack"
+      }
+    },
+    {
+      "label": "🎨 Iniciar Frontend (Porta 5173)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "group": "fullstack"
+      }
+    },
+    {
+      "label": "🚀 Iniciar Full-Stack (Backend + Frontend)",
+      "dependsOn": [
+        "⚙️ Iniciar Backend (Porta 3001)",
+        "🎨 Iniciar Frontend (Porta 5173)"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "📦 Instalar Dependências (Raiz + Backend + Frontend)",
+      "type": "shell",
+      "command": "npm install; npm --prefix backend install; npm --prefix frontend install",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔨 Build de Produção (Backend + Frontend)",
+      "type": "shell",
+      "command": "npm --prefix backend run build; npm --prefix frontend run build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$tsc"
+    }
+  ]
+}

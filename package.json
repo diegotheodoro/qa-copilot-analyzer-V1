@@ -1,0 +1,19 @@
+{
+  "name": "qa-copilot-analyzer",
+  "version": "1.0.0",
+  "description": "Plataforma de Automação de Análise Documental com IA para QA",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "keywords": ["qa", "copilot", "test-automation", "document-analysis", "ai"],
+  "author": "QA Copilot Team",
+  "license": "MIT"
+}

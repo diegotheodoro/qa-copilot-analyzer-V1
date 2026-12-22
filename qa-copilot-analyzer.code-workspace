@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "name": "📁 QA Copilot Analyzer (Raiz)",
+      "path": "."
+    },
+    {
+      "name": "⚙️ Backend (API Node/SQLite)",
+      "path": "backend"
+    },
+    {
+      "name": "🎨 Frontend (React/MUI)",
+      "path": "frontend"
+    }
+  ],
+  "settings": {
+    "editor.tabSize": 2,
+    "liveServer.settings.multiRootWorkspaceName": "🎨 Frontend (React/MUI)"
+  }
+}

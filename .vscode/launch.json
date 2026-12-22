@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "⚙️ Debug Backend (Node + TypeScript)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/backend",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["ts-node", "src/index.ts"],
+      "envFile": "${workspaceFolder}/backend/.env",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "🌐 Abrir Frontend no Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/frontend/src",
+      "preLaunchTask": "🎨 Iniciar Frontend (Porta 5173)"
+    },
+    {
+      "name": "🌐 Abrir Frontend no Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/frontend/src",
+      "preLaunchTask": "🎨 Iniciar Frontend (Porta 5173)"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "🚀 Debug Full-Stack (Backend + Edge)",
+      "configurations": [
+        "⚙️ Debug Backend (Node + TypeScript)",
+        "🌐 Abrir Frontend no Edge"
+      ],
+      "stopAll": true
+    }
+  ]
+}
